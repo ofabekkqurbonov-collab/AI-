@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AI Oshxona — Aqlli Retseptlar</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #fffaf4;
+      color: #2b2118;
+    }
+
+    /* NAVBAR */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+
+      padding: 18px 7%;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      background: rgba(255, 250, 244, 0.92);
+      backdrop-filter: blur(15px);
+
+      border-bottom: 1px solid #f0e2d3;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      color: #ff6b35;
+    }
+
+    .logo span {
+      color: #2b2118;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: #3d3025;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav ul a:hover {
+      color: #ff6b35;
+    }
+
+    .menu {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+
+      padding: 150px 7% 80px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 50px;
+
+      background:
+        radial-gradient(
+          circle at 10% 20%,
+          rgba(255, 107, 53, 0.15),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 90% 70%,
+          rgba(255, 180, 70, 0.18),
+          transparent 30%
+        );
+    }
+
+    .hero-text {
+      max-width: 650px;
+    }
+
+    .badge {
+      display: inline-block;
+
+      padding: 9px 15px;
+
+      border-radius: 30px;
+
+      background: #fff0e6;
+      color: #ff6b35;
+
+      font-weight: bold;
+
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 7vw, 80px);
+      line-height: 1.05;
+
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: #ff6b35;
+    }
+
+    .hero p {
+      font-size: 19px;
+      line-height: 1.7;
+      color: #76685b;
+
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+
+      padding: 15px 25px;
+
+      border-radius: 12px;
+
+      text-decoration: none;
+
+      font-weight: bold;
+
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #ff6b35;
+      color: white;
+
+      box-shadow: 0 10px 25px rgba(255, 107, 53, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      background: #ed5725;
+    }
+
+    .btn-secondary {
+      border: 1px solid #e2d3c3;
+      color: #3d3025;
+    }
+
+    .btn-secondary:hover {
+      background: #fff;
+    }
+
+    /* HERO FOOD */
+
+    .hero-food {
+      width: 390px;
+      height: 390px;
+
+      border-radius: 50%;
+
+      background: linear-gradient(
+        135deg,
+        #ffb347,
+        #ff6b35
+      );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 180px;
+
+      box-shadow:
+        0 30px 70px rgba(255, 107, 53, 0.25);
+
+      animation: floating 4s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    /* SECTION */
+
+    .section {
+      padding: 100px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 45px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: #827467;
+    }
+
+    /* CATEGORIES */
+
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .category {
+      border: none;
+      background: white;
+      border: 1px solid #eadbca;
+
+      padding: 12px 20px;
+
+      border-radius: 30px;
+
+      cursor: pointer;
+
+      font-weight: bold;
+
+      transition: 0.3s;
+    }
+
+    .category:hover,
+    .category.active {
+      background: #ff6b35;
+      color: white;
+      border-color: #ff6b35;
+    }
+
+    /* FOOD CARDS */
+
+    .foods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .food-card {
+      background: white;
+
+      border-radius: 20px;
+
+      overflow: hidden;
+
+      border: 1px solid #f0e2d3;
+
+      transition: 0.3s;
+    }
+
+    .food-card:hover {
+      transform: translateY(-8px);
+
+      box-shadow:
+        0 20px 50px rgba(70, 40, 15, 0.12);
+    }
+
+    .food-image {
+      height: 210px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 100px;
+
+      background: #fff1e5;
+    }
+
+    .food-info {
+      padding: 25px;
+    }
+
+    .food-info h3 {
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .food-info p {
+      color: #807265;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .rating {
+      color: #ff9d00;
+    }
+
+    /* AI SECTION */
+
+    .ai-section {
+      padding: 100px 7%;
+
+      background:
+        linear-gradient(
+          135deg,
+          #2b2118,
+          #4b3020
+        );
+
+      color: white;
+    }
+
+    .ai-box {
+      max-width: 900px;
+      margin: auto;
+
+      text-align: center;
+    }
+
+    .ai-box h2 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .ai-box h2 span {
+      color: #ff9d4d;
+    }
+
+    .ai-box > p {
+      color: #d7c8ba;
+      line-height: 1.7;
+      margin-bottom: 35px;
+    }
+
+    .ai-input {
+      display: flex;
+      gap: 10px;
+
+      max-width: 700px;
+
+      margin: auto;
+    }
+
+    .ai-input input {
+      flex: 1;
+
+      padding: 17px;
+
+      border-radius: 12px;
+
+      border: none;
+
+      outline: none;
+
+      font-size: 16px;
+    }
+
+    .ai-input button {
+      padding: 17px 25px;
+
+      border: none;
+
+      border-radius: 12px;
+
+      background: #ff6b35;
+
+      color: white;
+
+      font-weight: bold;
+
+      cursor: pointer;
+    }
+
+    .result {
+      display: none;
+
+      margin-top: 30px;
+
+      background: rgba(255,255,255,0.08);
+
+      border: 1px solid rgba(255,255,255,0.12);
+
+      border-radius: 18px;
+
+      padding: 25px;
+
+      text-align: left;
+
+      line-height: 1.7;
+    }
+
+    /* ABOUT */
+
+    .about {
+      max-width: 1000px;
+      margin: auto;
+
+      text-align: center;
+    }
+
+    .about h2 {
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      color: #76685b;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .contact form {
+      background: white;
+
+      padding: 35px;
+
+      border-radius: 20px;
+
+      border: 1px solid #efdfce;
+    }
+
+    .contact input,
+    .contact textarea {
+      width: 100%;
+
+      padding: 16px;
+
+      margin-bottom: 15px;
+
+      border-radius: 10px;
+
+      border: 1px solid #dfd0c0;
+
+      outline: none;
+
+      font-size: 15px;
+    }
+
+    .contact textarea {
+      height: 140px;
+      resize: none;
+    }
+
+    .contact button {
+      width: 100%;
+
+      padding: 16px;
+
+      border: none;
+
+      border-radius: 10px;
+
+      background: #ff6b35;
+
+      color: white;
+
+      font-size: 16px;
+
+      font-weight: bold;
+
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 30px;
+
+      text-align: center;
+
+      background: #2b2118;
+
+      color: #c9b9aa;
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 850px) {
+
+      nav ul {
+        display: none;
+
+        position: absolute;
+
+        top: 70px;
+        right: 5%;
+
+        width: 220px;
+
+        padding: 20px;
+
+        flex-direction: column;
+
+        background: white;
+
+        border-radius: 15px;
+
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+
+      .menu {
+        display: block;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .hero-food {
+        width: 280px;
+        height: 280px;
+        font-size: 120px;
+      }
+
+      .foods {
+        grid-template-columns: 1fr;
+      }
+
+      .ai-input {
+        flex-direction: column;
+      }
+
+      .ai-box h2 {
+        font-size: 38px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      AI <span>Oshxona</span>
+    </div>
+
+    <ul id="navLinks">
+      <li>
+        <a href="#home">Bosh sahifa</a>
+      </li>
+
+      <li>
+        <a href="#foods">Taomlar</a>
+      </li>
+
+      <li>
+        <a href="#ai">AI Retsept</a>
+      </li>
+
+      <li>
+        <a href="#about">Biz haqimizda</a>
+      </li>
+
+      <li>
+        <a href="#contact">Aloqa</a>
+      </li>
+    </ul>
+
+    <div class="menu" onclick="toggleMenu()">
+      ☰
+    </div>
+
+  </nav>
+
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+
+      <div class="badge">
+        🤖 AI bilan aqlli oshxona
+      </div>
+
+      <h1>
+        Har kuni yangi
+        <span>ta'm.</span>
+      </h1>
+
+      <p>
+        AI Oshxona — sevimli taomlaringiz uchun
+        retsept topadigan, yangi taomlar tavsiya
+        qiladigan va oshxonangizni yanada qiziqarli
+        qiladigan aqlli platforma.
+      </p>
+
+      <div class="buttons">
+
+        <a href="#ai" class="btn btn-primary">
+          🤖 AI Retsept yaratish
+        </a>
+
+        <a href="#foods" class="btn btn-secondary">
+          🍽 Taomlarni ko‘rish
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="hero-food">
+      🍲
+    </div>
+
+  </section>
+
+
+  <!-- FOODS -->
+
+  <section class="section" id="foods">
+
+    <div class="section-title">
+
+      <h2>Mashhur taomlar</h2>
+
+      <p>
+        O‘zbek va jahon oshxonasining sevimli taomlari
+      </p>
+
+    </div>
+
+
+    <div class="categories">
+
+      <button class="category active">
+        Barchasi
+      </button>
+
+      <button class="category">
+        🍲 Milliy
+      </button>
+
+      <button class="category">
+        🍕 Fast Food
+      </button>
+
+      <button class="category">
+        🍰 Shirinlik
+      </button>
+
+      <button class="category">
+        🥗 Sog‘lom
+      </button>
+
+    </div>
+
+
+    <div class="foods">
+
+      <div class="food-card">
+
+        <div class="food-image">
+          🍛
+        </div>
+
+        <div class="food-info">
+
+          <h3>O‘zbek Palovi</h3>
+
+          <p>
+            Guruch, go‘sht, sabzi va ziravorlardan
+            tayyorlangan an'anaviy milliy taom.
+          </p>
+
+          <div class="rating">
+            ★★★★★
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="food-card">
+
+        <div class="food-image">
+          🍕
+        </div>
+
+        <div class="food-info">
+
+          <h3>Pizza</h3>
+
+          <p>
+            Pishloq, pomidor va sevimli
+            qo‘shimchalaringiz bilan mazali pizza.
+          </p>
+
+          <div class="rating">
+            ★★★★★
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="food-card">
+
+        <div class="food-image">
+          🍰
+        </div>
+
+        <div class="food-info">
+
+          <h3>Shokoladli tort</h3>
+
+          <p>
+            Yumshoq biskvit va shokoladli kremdan
+            tayyorlangan ajoyib desert.
+          </p>
+
+          <div class="rating">
+            ★★★★★
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="food-card">
+
+        <div class="food-image">
+          🍜
+        </div>
+
+        <div class="food-info">
+
+          <h3>Ramen</h3>
+
+          <p>
+            Mazali sho‘rva, noodle va turli
+            qo‘shimchalardan iborat yapon taomi.
+          </p>
+
+          <div class="rating">
+            ★★★★☆
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="food-card">
+
+        <div class="food-image">
+          🥗
+        </div>
+
+        <div class="food-info">
+
+          <h3>Fresh Salad</h3>
+
+          <p>
+            Yangi sabzavotlar bilan tayyorlangan
+            yengil va foydali salat.
+          </p>
+
+          <div class="rating">
+            ★★★★★
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="food-card">
+
+        <div class="food-image">
+          🍔
+        </div>
+
+        <div class="food-info">
+
+          <h3>Burger</h3>
+
+          <p>
+            Yumshoq bulochka, go‘sht, pishloq va
+            yangi sabzavotlardan tayyorlanadi.
+          </p>
+
+          <div class="rating">
+            ★★★★☆
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- AI -->
+
+  <section class="ai-section" id="ai">
+
+    <div class="ai-box">
+
+      <h2>
+        🤖 <span>AI Oshpaz</span>
+      </h2>
+
+      <p>
+        Uyda mavjud mahsulotlarni yozing.
+        AI sizga ular asosida taom g‘oyasini beradi.
+      </p>
+
+
+      <div class="ai-input">
+
+        <input
+          type="text"
+          id="ingredients"
+          placeholder="Masalan: tuxum, kartoshka, piyoz..."
+        >
+
+        <button onclick="generateRecipe()">
+          Retsept yaratish
+        </button>
+
+      </div>
+
+
+      <div class="result" id="result"></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section class="section" id="about">
+
+    <div class="about">
+
+      <h2>AI Oshxona nima?</h2>
+
+      <p>
+        AI Oshxona — ovqat tayyorlash jarayonini
+        osonlashtirish uchun yaratilgan zamonaviy
+        platforma. Bu yerda retseptlar topish,
+        yangi taomlarni kashf qilish va AI yordamida
+        o‘zingizdagi mahsulotlardan retsept yaratish
+        mumkin.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="section" id="contact">
+
+    <div class="section-title">
+
+      <h2>Aloqa</h2>
+
+      <p>
+        Savollaringiz bo‘lsa, bizga yozing.
+      </p>
+
+    </div>
+
+
+    <div class="contact">
+
+      <form onsubmit="sendMessage(event)">
+
+        <input
+          type="text"
+          id="name"
+          placeholder="Ismingiz"
+          required
+        >
+
+        <input
+          type="email"
+          placeholder="Email"
+          required
+        >
+
+        <textarea
+          placeholder="Xabaringiz..."
+          required
+        ></textarea>
+
+        <button type="submit">
+          Xabar yuborish
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 AI Oshxona.
+    Barcha huquqlar himoyalangan.
+
+  </footer>
+
+
+  <script>
+
+    // Mobile menu
+
+    function toggleMenu() {
+
+      document
+        .getElementById("navLinks")
+        .classList.toggle("active");
+
+    }
+
+
+    // AI Recipe Demo
+
+    function generateRecipe() {
+
+      const ingredients =
+        document.getElementById("ingredients").value;
+
+      const result =
+        document.getElementById("result");
+
+
+      if (ingredients.trim() === "") {
+
+        result.style.display = "block";
+
+        result.innerHTML =
+          "⚠️ Avval mahsulotlarni kiriting.";
+
+        return;
+
+      }
+
+
+      result.style.display = "block";
+
+      result.innerHTML = `
+        <h3>🍳 Siz uchun retsept</h3>
+
+        <br>
+
+        <p>
+          <b>Mahsulotlar:</b>
+          ${ingredients}
+        </p>
+
+        <br>
+
+        <p>
+          <b>Tayyorlash:</b><br>
+          1. Mahsulotlarni yaxshilab tayyorlang.<br>
+          2. Piyoz va asosiy mahsulotlarni qovuring.<br>
+          3. Ziravorlar qo‘shing.<br>
+          4. Mahsulotlarni birgalikda pishiring.<br>
+          5. Taomni dasturxonga torting.
+        </p>
+
+        <br>
+
+        <p>
+          👨‍🍳 <b>AI maslahati:</b>
+          Ta'bga qarab tuz va ziravorlarni
+          moslashtiring.
+        </p>
+      `;
+
+    }
+
+
+    // Contact form
+
+    function sendMessage(event) {
+
+      event.preventDefault();
+
+      const name =
+        document.getElementById("name").value;
+
+      alert(
+        "Rahmat, " + name +
+        "! Xabaringiz qabul qilindi."
+      );
+
+      event.target.reset();
+
+    }
+
+  </script>
+
+</body>
+</html>
